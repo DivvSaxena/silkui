@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DivvSaxena/silkui-free/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/DivvSaxena/silkui-free?style=flat-square&color=111214&label=stars"></a>
+  <a href="https://github.com/DivvSaxena/silkui/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/DivvSaxena/silkui?style=flat-square&color=111214&label=stars"></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111214?style=flat-square"></a>
-  <a href="https://github.com/DivvSaxena/silkui-free/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DivvSaxena/silkui-free/ci.yml?branch=main&style=flat-square&label=build"></a>
+  <a href="https://github.com/DivvSaxena/silkui/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DivvSaxena/silkui/ci.yml?branch=main&style=flat-square&label=build"></a>
   <img alt="4 free components" src="https://img.shields.io/badge/free%20components-4-2f6fec?style=flat-square">
   <a href="https://silkui.dev/docs/installation"><img alt="shadcn registry" src="https://img.shields.io/badge/shadcn-registry-111214?style=flat-square"></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111214?style=flat-square">
@@ -206,9 +206,9 @@ This repository is published from the Silk UI source on every release, so it alw
 Want more than the free core? **Silk UI Pro** adds premium blocks and complete screens (dashboards, AI chat, analytics and more) with every future release included. Try the Pro previews live on [silkui.dev/blocks](https://silkui.dev/blocks).
 
 <p>
-  <a href="https://silkui.dev/pro?utm_source=github&utm_medium=readme&utm_campaign=silkui-free"><b>See what's in Pro →</b></a>
+  <a href="https://silkui.dev/pro?utm_source=github&utm_medium=readme&utm_campaign=github-repo"><b>See what's in Pro →</b></a>
   &nbsp;&nbsp;
-  <a href="https://silkui.dev/?utm_source=github&utm_medium=readme&utm_campaign=silkui-free#waitlist"><b>Join the waitlist →</b></a>
+  <a href="https://silkui.dev/?utm_source=github&utm_medium=readme&utm_campaign=github-repo#waitlist"><b>Join the waitlist →</b></a>
 </p>
 
 ## Contributing
