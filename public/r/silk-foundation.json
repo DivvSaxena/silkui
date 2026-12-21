@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "silk-foundation",
+  "type": "registry:lib",
+  "title": "Silk foundation",
+  "description": "Silk design tokens (color, surface, radius, shadow, focus, light and dark) and the shared motion presets. Installed automatically with any Silk component.",
+  "author": "DivvLaunches",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/silk/silk-tokens.css",
+      "type": "registry:component",
+      "target": "@components/silk/silk-tokens.css",
+      "content": "/* SPDX-License-Identifier: MIT\n   Copyright (c) 2026 DivvLaunches · Silk UI (https://silkui.dev) */\n/* Silk UI foundation tokens. Every Silk component reads these, with\n   fallbacks, so overriding a variable here re-themes the whole set. */\n:root {\n  --silk-bg: #ffffff;\n  --silk-surface: #f7f7f7;\n  --silk-surface-2: #f1f1f1;\n  --silk-raised: #ffffff;\n  --silk-border: #ececec;\n  --silk-border-strong: #dedede;\n  --silk-ink: #111214;\n  --silk-ink-2: #262931;\n  --silk-muted: #5f616a;\n  --silk-subtle: #8b8d94;\n  --silk-accent: #2f6fec;\n  --silk-success: #1c9a5e;\n  --silk-warning: #c4860f;\n  --silk-danger: #d4443b;\n  --silk-ring: #3b82f6;\n  --silk-overlay: rgb(17 18 20 / 0.18);\n  --silk-radius-sm: 8px;\n  --silk-radius: 12px;\n  --silk-radius-lg: 16px;\n  --silk-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);\n  --silk-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.12);\n  --silk-shadow-lg: 0 2px 6px rgb(0 0 0 / 0.04), 0 24px 56px -16px rgb(0 0 0 / 0.22);\n  --silk-font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;\n  --silk-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not(.light):not([data-theme='light']) {\n    --silk-bg: #0c0c0d;\n    --silk-surface: #141416;\n    --silk-surface-2: #1b1b1e;\n    --silk-raised: #18181b;\n    --silk-border: #242427;\n    --silk-border-strong: #313136;\n    --silk-ink: #f4f4f3;\n    --silk-ink-2: #e6e6e4;\n    --silk-muted: #a3a3a8;\n    --silk-subtle: #75757c;\n    --silk-accent: #6b9bff;\n    --silk-success: #3fca86;\n    --silk-warning: #e3a93a;\n    --silk-danger: #f06a5f;\n    --silk-ring: #6b9bff;\n    --silk-overlay: rgb(0 0 0 / 0.5);\n    --silk-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);\n    --silk-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.6);\n    --silk-shadow-lg: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 56px -16px rgb(0 0 0 / 0.7);\n  }\n}\n\n:root.dark,\n:root[data-theme='dark'] {\n  --silk-bg: #0c0c0d;\n  --silk-surface: #141416;\n  --silk-surface-2: #1b1b1e;\n  --silk-raised: #18181b;\n  --silk-border: #242427;\n  --silk-border-strong: #313136;\n  --silk-ink: #f4f4f3;\n  --silk-ink-2: #e6e6e4;\n  --silk-muted: #a3a3a8;\n  --silk-subtle: #75757c;\n  --silk-accent: #6b9bff;\n  --silk-success: #3fca86;\n  --silk-warning: #e3a93a;\n  --silk-danger: #f06a5f;\n  --silk-ring: #6b9bff;\n  --silk-overlay: rgb(0 0 0 / 0.5);\n  --silk-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);\n  --silk-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.6);\n  --silk-shadow-lg: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 56px -16px rgb(0 0 0 / 0.7);\n}\n"
+    },
+    {
+      "path": "registry/silk/silk-motion.ts",
+      "type": "registry:lib",
+      "target": "@components/silk/silk-motion.ts",
+      "content": "// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 DivvLaunches · Silk UI (https://silkui.dev)\n// Silk UI shared motion presets.\nimport type { Transition } from 'motion/react';\n\nexport const silkSpring: Transition = { type: 'spring', stiffness: 520, damping: 38, mass: 0.8 };\nexport const silkSoftSpring: Transition = { type: 'spring', stiffness: 300, damping: 32 };\nexport const silkEase = [0.22, 1, 0.36, 1] as const;\nexport const silkFade: Transition = { duration: 0.16, ease: silkEase };\nexport const instant: Transition = { duration: 0 };\n\n/** Returns the spring, or an instant/fade transition when motion is reduced. */\nexport function motionFor(reduced: boolean | null, transition: Transition = silkSpring): Transition {\n  return reduced ? silkFade : transition;\n}\n\n/** True on Apple platforms, where \"mod\" means the Command key. */\nexport function isApplePlatform(): boolean {\n  if (typeof navigator === 'undefined') return false;\n  const p = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ?? navigator.platform ?? '';\n  return /mac|iphone|ipad|ipod/i.test(p);\n}\n"
+    }
+  ],
+  "meta": {
+    "license": "MIT"
+  }
+}

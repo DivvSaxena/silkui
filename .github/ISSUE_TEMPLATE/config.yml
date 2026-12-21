@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live demos and docs
+    url: https://silkui.dev/components
+    about: Try every component in the browser and read its docs.
+  - name: Security report
+    url: https://github.com/DivvSaxena/silkui-free/security/advisories/new
+    about: Report vulnerabilities privately, not as an issue.
+  - name: Silk UI Pro questions
+    url: https://silkui.dev/pricing
+    about: Pricing, licensing and the waitlist.

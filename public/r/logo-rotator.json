@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-rotator",
+  "type": "registry:component",
+  "title": "Logo rotator",
+  "description": "A rounded, tilted tile that sits inline with your text and springs between logos. The box never changes size, so the headline around it never moves.",
+  "author": "DivvLaunches",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://silkui.dev/r/silk-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/silk/logo-rotator.tsx",
+      "type": "registry:component",
+      "target": "@components/silk/logo-rotator.tsx",
+      "content": "'use client';\n// SPDX-License-Identifier: MIT\n// Copyright (c) 2026 DivvLaunches · Silk UI (https://silkui.dev)\n// Silk UI · Logo rotator · https://silkui.dev/components/logo-rotator\n// The MIT license covers this component's code only. Logos you pass in remain\n// the property of their owners and keep their own terms.\nimport { motion, useReducedMotion, type Transition } from 'motion/react';\nimport { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';\nimport './silk-tokens.css';\nimport styles from './logo-rotator.module.css';\n\nexport interface RotatorLogo {\n  /** Stable key, e.g. \"claude\". */\n  id: string;\n  /** Name used in the accessible label when the rotator is not decorative. */\n  label: string;\n  /** Any inline SVG or React node. Use `src` instead for an image URL. */\n  icon?: ReactNode;\n  /** Image URL (SVG, PNG or WebP) used when no `icon` is given. */\n  src?: string;\n  /** Tile background. Any CSS background, gradients included. */\n  background?: string;\n  /** Icon colour, for icons that use currentColor. */\n  color?: string;\n  /** Icon size as a share of the tile, 0 to 1. */\n  scale?: number;\n}\n\nexport interface LogoRotatorProps {\n  logos: RotatorLogo[];\n  /** Milliseconds each logo stays before the next one springs in. */\n  interval?: number;\n  /** Resting tilt of the tile in degrees. */\n  tilt?: number;\n  /** Tile size. `em` keeps it in step with surrounding text. */\n  size?: string;\n  /** Controlled pause. */\n  paused?: boolean;\n  /** Called with the index of the logo now showing. */\n  onChange?: (index: number) => void;\n  /** Decorative by default (hidden from screen readers). Set false to announce the set of logos once. */\n  decorative?: boolean;\n  className?: string;\n  style?: CSSProperties;\n}\n\ntype Phase = 'active' | 'leaving' | 'waiting';\n\nconst enter: Transition = {\n  type: 'spring', stiffness: 360, damping: 20, mass: 0.9,\n  opacity: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },\n};\nconst leave: Transition = {\n  type: 'spring', stiffness: 300, damping: 30,\n  opacity: { duration: 0.18, ease: [0.4, 0, 1, 1] },\n};\nconst snap: Transition = { duration: 0 };\n\n/** Pure helper so the rotation order is testable without a DOM. */\nexport function nextIndex(current: number, count: number): number {\n  return count <= 0 ? 0 : (current + 1) % count;\n}\n\nexport function LogoRotator({\n  logos,\n  interval = 2400,\n  tilt = -8,\n  size = '0.92em',\n  paused = false,\n  onChange,\n  decorative = true,\n  className,\n  style,\n}: LogoRotatorProps) {\n  const reduced = useReducedMotion();\n  const root = useRef<HTMLSpanElement>(null);\n  const [{ index, prev }, setPos] = useState<{ index: number; prev: number | null }>({ index: 0, prev: null });\n  const [visible, setVisible] = useState(true);\n  const count = logos.length;\n  const running = !paused && !reduced && visible && count > 1;\n\n  // Only animate while on screen and while the tab is visible.\n  useEffect(() => {\n    const el = root.current;\n    if (!el) return;\n    let inView = true;\n    const update = () => setVisible(inView && document.visibilityState === 'visible');\n    const io = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([e]) => { inView = !!e?.isIntersecting; update(); });\n    io?.observe(el);\n    document.addEventListener('visibilitychange', update);\n    return () => { io?.disconnect(); document.removeEventListener('visibilitychange', update); };\n  }, []);\n\n  useEffect(() => {\n    if (!running) return;\n    const id = window.setInterval(() => {\n      setPos((p) => ({ index: nextIndex(p.index, count), prev: p.index }));\n    }, Math.max(600, interval));\n    return () => window.clearInterval(id);\n  }, [running, interval, count]);\n\n  const changed = useRef(onChange);\n  changed.current = onChange;\n  useEffect(() => { changed.current?.(index); }, [index]);\n\n  if (count === 0) return null;\n  const a11y = decorative\n    ? { 'aria-hidden': true as const }\n    : { role: 'img', 'aria-label': logos.map((l) => l.label).join(', ') };\n\n  const pose = (phase: Phase) =>\n    phase === 'active'\n      ? { opacity: 1, y: '0%', rotate: tilt, scale: 1 }\n      : phase === 'leaving'\n        ? { opacity: 0, y: '-14%', rotate: tilt + 15, scale: 0.82 }\n        : { opacity: 0, y: '16%', rotate: tilt - 10, scale: 0.6 };\n\n  return (\n    <span\n      ref={root}\n      className={[styles.root, className].filter(Boolean).join(' ')}\n      style={{ ...style, ['--lr-size' as string]: size }}\n      data-silk=\"logo-rotator\"\n      data-index={index}\n      data-state={running ? 'running' : 'paused'}\n      {...a11y}\n    >\n      {logos.map((logo, i) => {\n        const phase: Phase = i === index ? 'active' : i === prev ? 'leaving' : 'waiting';\n        return (\n          <motion.span\n            key={logo.id}\n            className={styles.tile}\n            data-logo={logo.id}\n            data-phase={phase}\n            initial={false}\n            animate={pose(phase)}\n            transition={reduced ? snap : phase === 'active' ? enter : phase === 'leaving' ? leave : snap}\n            style={{\n              background: logo.background ?? '#fff',\n              color: logo.color ?? 'currentColor',\n              ['--lr-icon' as string]: `${Math.round((logo.scale ?? 0.68) * 100)}%`,\n            }}\n          >\n            {logo.icon ?? (logo.src ? <img src={logo.src} alt=\"\" draggable={false} /> : null)}\n          </motion.span>\n        );\n      })}\n    </span>\n  );\n}\n\nexport default LogoRotator;\n"
+    },
+    {
+      "path": "registry/silk/logo-rotator.module.css",
+      "type": "registry:component",
+      "target": "@components/silk/logo-rotator.module.css",
+      "content": "/* SPDX-License-Identifier: MIT\n   Copyright (c) 2026 DivvLaunches · Silk UI (https://silkui.dev) */\n.root {\n  /* Fixed box: swapping logos never moves the text around it. */\n  position: relative;\n  display: inline-block;\n  width: var(--lr-size, 0.92em);\n  height: var(--lr-size, 0.92em);\n  vertical-align: -0.13em;\n  line-height: 1;\n  isolation: isolate;\n  user-select: none;\n  flex: none;\n}\n\n.tile {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  border-radius: 23%;\n  transform-origin: 50% 65%;\n  will-change: transform, opacity;\n  box-shadow:\n    0 0.11em 0.22em -0.08em rgb(18 22 32 / 0.26),\n    0 0.02em 0.04em rgb(18 22 32 / 0.08),\n    inset 0 0 0 max(1px, 0.012em) rgb(0 0 0 / 0.06);\n}\n\n.tile > svg,\n.tile > img {\n  display: block;\n  width: var(--lr-icon, 68%);\n  height: var(--lr-icon, 68%);\n  object-fit: contain;\n  pointer-events: none;\n}\n\n:global(.dark) .tile,\n:global([data-theme='dark']) .tile {\n  box-shadow:\n    0 0.11em 0.24em -0.08em rgb(0 0 0 / 0.6),\n    inset 0 0 0 max(1px, 0.012em) rgb(255 255 255 / 0.1);\n}\n\n@media (prefers-color-scheme: dark) {\n  :global(:root:not(.light):not([data-theme='light'])) .tile {\n    box-shadow:\n      0 0.11em 0.24em -0.08em rgb(0 0 0 / 0.6),\n      inset 0 0 0 max(1px, 0.012em) rgb(255 255 255 / 0.1);\n  }\n}\n\n@media print {\n  .tile:not([data-phase='active']) { display: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "text and motion"
+  ],
+  "docs": "Docs: https://silkui.dev/components/logo-rotator.md. Import from \"@/components/silk/logo-rotator\".",
+  "meta": {
+    "access": "free",
+    "aliases": [
+      "rotating logo",
+      "logo carousel",
+      "logo cycler",
+      "inline icon swap",
+      "hero logo animation",
+      "integration logos",
+      "word rotator"
+    ],
+    "license": "MIT"
+  }
+}

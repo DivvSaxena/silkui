@@ -1,0 +1,56 @@
+/* SPDX-License-Identifier: MIT
+   Copyright (c) 2026 DivvLaunches · Silk UI (https://silkui.dev) */
+.root {
+  /* Fixed box: swapping logos never moves the text around it. */
+  position: relative;
+  display: inline-block;
+  width: var(--lr-size, 0.92em);
+  height: var(--lr-size, 0.92em);
+  vertical-align: -0.13em;
+  line-height: 1;
+  isolation: isolate;
+  user-select: none;
+  flex: none;
+}
+
+.tile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 23%;
+  transform-origin: 50% 65%;
+  will-change: transform, opacity;
+  box-shadow:
+    0 0.11em 0.22em -0.08em rgb(18 22 32 / 0.26),
+    0 0.02em 0.04em rgb(18 22 32 / 0.08),
+    inset 0 0 0 max(1px, 0.012em) rgb(0 0 0 / 0.06);
+}
+
+.tile > svg,
+.tile > img {
+  display: block;
+  width: var(--lr-icon, 68%);
+  height: var(--lr-icon, 68%);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+:global(.dark) .tile,
+:global([data-theme='dark']) .tile {
+  box-shadow:
+    0 0.11em 0.24em -0.08em rgb(0 0 0 / 0.6),
+    inset 0 0 0 max(1px, 0.012em) rgb(255 255 255 / 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not(.light):not([data-theme='light'])) .tile {
+    box-shadow:
+      0 0.11em 0.24em -0.08em rgb(0 0 0 / 0.6),
+      inset 0 0 0 max(1px, 0.012em) rgb(255 255 255 / 0.1);
+  }
+}
+
+@media print {
+  .tile:not([data-phase='active']) { display: none; }
+}

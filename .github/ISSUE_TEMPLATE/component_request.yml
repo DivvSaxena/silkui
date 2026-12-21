@@ -1,0 +1,21 @@
+name: Component request
+description: Suggest a component or block for Silk UI.
+labels: [component request]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Working name
+      placeholder: "Hold to confirm button"
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes:
+      label: Where would you use it?
+      description: The screen or flow, and why the existing components do not cover it.
+    validations: { required: true }
+  - type: textarea
+    id: refs
+    attributes:
+      label: References
+      description: Links to products that do something similar. Please do not paste copyrighted source.

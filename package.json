@@ -1,0 +1,25 @@
+{
+  "name": "silkui-free",
+  "private": true,
+  "description": "Silk UI free components: animated React components for you and your AI agents.",
+  "license": "MIT",
+  "homepage": "https://silkui.dev",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "check:registry": "node scripts/check-registry.mjs",
+    "check:live": "node scripts/check-registry.mjs --live",
+    "test:install": "node scripts/registry-install.mjs",
+    "check": "npm run typecheck && npm run check:registry && npm run test:install"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "motion": "15.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shadcn": "4.24.1",
+    "typescript": "6.0.3"
+  },
+  "engines": { "node": ">=22" }
+}

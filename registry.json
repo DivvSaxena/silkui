@@ -1,0 +1,206 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "silk",
+  "homepage": "https://silkui.dev",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "silk-foundation",
+      "type": "registry:lib",
+      "title": "Silk foundation",
+      "description": "Silk design tokens (color, surface, radius, shadow, focus, light and dark) and the shared motion presets. Installed automatically with any Silk component.",
+      "author": "DivvLaunches",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "meta": {
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/silk/silk-tokens.css",
+          "type": "registry:component",
+          "target": "@components/silk/silk-tokens.css"
+        },
+        {
+          "path": "registry/silk/silk-motion.ts",
+          "type": "registry:lib",
+          "target": "@components/silk/silk-motion.ts"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command palette",
+      "description": "A keyboard first command menu for grouped actions. Open it with a shortcut, type to filter, move with the arrow keys and press Enter to run an action.",
+      "author": "DivvLaunches",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://silkui.dev/r/silk-foundation.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "docs": "Docs: https://silkui.dev/components/command-palette.md. Import from \"@/components/silk/command-palette\".",
+      "meta": {
+        "access": "free",
+        "aliases": [
+          "keyboard shortcut menu",
+          "cmd k menu",
+          "ctrl k",
+          "command menu",
+          "quick actions",
+          "spotlight search",
+          "action launcher",
+          "kbar",
+          "cmdk"
+        ],
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/silk/command-palette.tsx",
+          "type": "registry:component",
+          "target": "@components/silk/command-palette.tsx"
+        },
+        {
+          "path": "registry/silk/command-palette.module.css",
+          "type": "registry:component",
+          "target": "@components/silk/command-palette.module.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "billing-switch",
+      "type": "registry:component",
+      "title": "Billing switch",
+      "description": "A pricing toggle for monthly and yearly plans. The digits roll to the new price and the savings are calculated from your real numbers, never hard coded.",
+      "author": "DivvLaunches",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://silkui.dev/r/silk-foundation.json"
+      ],
+      "categories": [
+        "pricing"
+      ],
+      "docs": "Docs: https://silkui.dev/components/billing-switch.md. Import from \"@/components/silk/billing-switch\".",
+      "meta": {
+        "access": "free",
+        "aliases": [
+          "pricing toggle",
+          "monthly yearly switch",
+          "annual billing toggle",
+          "price switcher",
+          "plan picker",
+          "number ticker"
+        ],
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/silk/billing-switch.tsx",
+          "type": "registry:component",
+          "target": "@components/silk/billing-switch.tsx"
+        },
+        {
+          "path": "registry/silk/billing-switch.module.css",
+          "type": "registry:component",
+          "target": "@components/silk/billing-switch.module.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification stack",
+      "description": "A stack of notifications that fans out on click or focus. Dismiss with a swipe, a button or the keyboard, and bring the last one back with Undo.",
+      "author": "DivvLaunches",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://silkui.dev/r/silk-foundation.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "docs": "Docs: https://silkui.dev/components/notification-stack.md. Import from \"@/components/silk/notification-stack\".",
+      "meta": {
+        "access": "free",
+        "aliases": [
+          "toast stack",
+          "toasts",
+          "notification center",
+          "inbox stack",
+          "alerts list",
+          "snackbar"
+        ],
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/silk/notification-stack.tsx",
+          "type": "registry:component",
+          "target": "@components/silk/notification-stack.tsx"
+        },
+        {
+          "path": "registry/silk/notification-stack.module.css",
+          "type": "registry:component",
+          "target": "@components/silk/notification-stack.module.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "logo-rotator",
+      "type": "registry:component",
+      "title": "Logo rotator",
+      "description": "A rounded, tilted tile that sits inline with your text and springs between logos. The box never changes size, so the headline around it never moves.",
+      "author": "DivvLaunches",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://silkui.dev/r/silk-foundation.json"
+      ],
+      "categories": [
+        "text and motion"
+      ],
+      "docs": "Docs: https://silkui.dev/components/logo-rotator.md. Import from \"@/components/silk/logo-rotator\".",
+      "meta": {
+        "access": "free",
+        "aliases": [
+          "rotating logo",
+          "logo carousel",
+          "logo cycler",
+          "inline icon swap",
+          "hero logo animation",
+          "integration logos",
+          "word rotator"
+        ],
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/silk/logo-rotator.tsx",
+          "type": "registry:component",
+          "target": "@components/silk/logo-rotator.tsx"
+        },
+        {
+          "path": "registry/silk/logo-rotator.module.css",
+          "type": "registry:component",
+          "target": "@components/silk/logo-rotator.module.css"
+        }
+      ]
+    }
+  ]
+}

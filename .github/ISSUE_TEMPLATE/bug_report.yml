@@ -1,0 +1,34 @@
+name: Bug report
+description: Something in a free component does not work as documented.
+labels: [bug]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [command-palette, billing-switch, notification-stack, logo-rotator, silk-foundation, other]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A StackBlitz or CodeSandbox link, or the smallest code that shows the problem.
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "React 19.3, Next.js 16 / Vite 8, Chrome 141, macOS"
+    validations: { required: true }
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I reinstalled the component with the latest shadcn command and the problem is still there.
+          required: true

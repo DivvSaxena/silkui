@@ -1,0 +1,77 @@
+/* SPDX-License-Identifier: MIT
+   Copyright (c) 2026 DivvLaunches · Silk UI (https://silkui.dev) */
+/* Silk UI foundation tokens. Every Silk component reads these, with
+   fallbacks, so overriding a variable here re-themes the whole set. */
+:root {
+  --silk-bg: #ffffff;
+  --silk-surface: #f7f7f7;
+  --silk-surface-2: #f1f1f1;
+  --silk-raised: #ffffff;
+  --silk-border: #ececec;
+  --silk-border-strong: #dedede;
+  --silk-ink: #111214;
+  --silk-ink-2: #262931;
+  --silk-muted: #5f616a;
+  --silk-subtle: #8b8d94;
+  --silk-accent: #2f6fec;
+  --silk-success: #1c9a5e;
+  --silk-warning: #c4860f;
+  --silk-danger: #d4443b;
+  --silk-ring: #3b82f6;
+  --silk-overlay: rgb(17 18 20 / 0.18);
+  --silk-radius-sm: 8px;
+  --silk-radius: 12px;
+  --silk-radius-lg: 16px;
+  --silk-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --silk-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.12);
+  --silk-shadow-lg: 0 2px 6px rgb(0 0 0 / 0.04), 0 24px 56px -16px rgb(0 0 0 / 0.22);
+  --silk-font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --silk-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not([data-theme='light']) {
+    --silk-bg: #0c0c0d;
+    --silk-surface: #141416;
+    --silk-surface-2: #1b1b1e;
+    --silk-raised: #18181b;
+    --silk-border: #242427;
+    --silk-border-strong: #313136;
+    --silk-ink: #f4f4f3;
+    --silk-ink-2: #e6e6e4;
+    --silk-muted: #a3a3a8;
+    --silk-subtle: #75757c;
+    --silk-accent: #6b9bff;
+    --silk-success: #3fca86;
+    --silk-warning: #e3a93a;
+    --silk-danger: #f06a5f;
+    --silk-ring: #6b9bff;
+    --silk-overlay: rgb(0 0 0 / 0.5);
+    --silk-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --silk-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+    --silk-shadow-lg: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 56px -16px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root.dark,
+:root[data-theme='dark'] {
+  --silk-bg: #0c0c0d;
+  --silk-surface: #141416;
+  --silk-surface-2: #1b1b1e;
+  --silk-raised: #18181b;
+  --silk-border: #242427;
+  --silk-border-strong: #313136;
+  --silk-ink: #f4f4f3;
+  --silk-ink-2: #e6e6e4;
+  --silk-muted: #a3a3a8;
+  --silk-subtle: #75757c;
+  --silk-accent: #6b9bff;
+  --silk-success: #3fca86;
+  --silk-warning: #e3a93a;
+  --silk-danger: #f06a5f;
+  --silk-ring: #6b9bff;
+  --silk-overlay: rgb(0 0 0 / 0.5);
+  --silk-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --silk-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --silk-shadow-lg: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 56px -16px rgb(0 0 0 / 0.7);
+}
