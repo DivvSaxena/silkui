@@ -4,7 +4,7 @@ contact_links:
     url: https://silkui.dev/components
     about: Try every component in the browser and read its docs.
   - name: Security report
-    url: https://github.com/DivvSaxena/silkui-free/security/advisories/new
+    url: https://github.com/DivvSaxena/silkui/security/advisories/new
     about: Report vulnerabilities privately, not as an issue.
   - name: Silk UI Pro questions
     url: https://silkui.dev/pricing
