@@ -201,6 +201,54 @@
           "target": "@components/silk/logo-rotator.module.css"
         }
       ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card-to-dialog-morph",
+      "type": "registry:component",
+      "title": "Card to dialog morph",
+      "description": "A photo card that grows into a detailed dialog and returns to its exact spot. The image, title and corners stay connected the whole way, and you can close it with a downward drag.",
+      "author": "DivvLaunches",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://silkui.dev/r/silk-foundation.json"
+      ],
+      "categories": [
+        "overlays and navigation"
+      ],
+      "docs": "Docs: https://silkui.dev/components/card-to-dialog-morph.md. Import from \"@/components/silk/card-to-dialog-morph\".",
+      "meta": {
+        "access": "free",
+        "aliases": [
+          "expandable card",
+          "card modal",
+          "shared element transition",
+          "animated dialog",
+          "card to modal",
+          "editorial card",
+          "App Store card",
+          "image expansion",
+          "detail view",
+          "expanding card",
+          "hero transition",
+          "drag to dismiss modal"
+        ],
+        "license": "MIT"
+      },
+      "files": [
+        {
+          "path": "registry/silk/card-to-dialog-morph.tsx",
+          "type": "registry:component",
+          "target": "@components/silk/card-to-dialog-morph.tsx"
+        },
+        {
+          "path": "registry/silk/card-to-dialog-morph.module.css",
+          "type": "registry:component",
+          "target": "@components/silk/card-to-dialog-morph.module.css"
+        }
+      ]
     }
   ]
 }

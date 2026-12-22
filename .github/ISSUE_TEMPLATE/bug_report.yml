@@ -6,7 +6,7 @@ body:
     id: component
     attributes:
       label: Component
-      options: [command-palette, billing-switch, notification-stack, logo-rotator, silk-foundation, other]
+      options: [command-palette, billing-switch, notification-stack, logo-rotator, card-to-dialog-morph, silk-foundation, other]
     validations: { required: true }
   - type: textarea
     id: what

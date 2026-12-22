@@ -8,7 +8,7 @@
   <a href="https://github.com/DivvSaxena/silkui/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/DivvSaxena/silkui?style=flat-square&color=111214&label=stars"></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111214?style=flat-square"></a>
   <a href="https://github.com/DivvSaxena/silkui/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DivvSaxena/silkui/ci.yml?branch=main&style=flat-square&label=build"></a>
-  <img alt="4 free components" src="https://img.shields.io/badge/free%20components-4-2f6fec?style=flat-square">
+  <img alt="5 free components" src="https://img.shields.io/badge/free%20components-5-2f6fec?style=flat-square">
   <a href="https://silkui.dev/docs/installation"><img alt="shadcn registry" src="https://img.shields.io/badge/shadcn-registry-111214?style=flat-square"></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111214?style=flat-square">
 </p>
@@ -27,7 +27,7 @@
 
 **Silk UI** is a library of animated React components for you and your AI agents. Try every component live at [silkui.dev](https://silkui.dev), install it with the shadcn CLI, or let Claude Code, Cursor or Codex find and install it through the Silk UI MCP server. Each component is plain source you own: CSS modules on a small set of `--silk-*` design tokens, [Motion](https://motion.dev) for animation, full keyboard support and a reduced motion path for every animation.
 
-This repository holds the free, MIT licensed part of Silk UI: **4 components**, plus the tokens and motion presets they share.
+This repository holds the free, MIT licensed part of Silk UI: **5 components**, plus the tokens and motion presets they share.
 
 ## Showcase
 
@@ -68,6 +68,16 @@ Recorded live from [silkui.dev](https://silkui.dev). The recordings follow your 
 </picture></a>
 <br><a href="https://silkui.dev/components/logo-rotator"><b>Logo rotator</b></a> · <a href="https://silkui.dev/demo/logo-rotator">live demo</a><br>
 <sub>One tilted logo tile inside a headline, springing to the next every few seconds.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://silkui.dev/components/card-to-dialog-morph"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/card-to-dialog-morph-dark.gif">
+<img alt="Card to dialog morph: An editorial card that expands into a full dialog, and drags back into place." src="./.github/assets/showcase/card-to-dialog-morph-light.gif" width="100%">
+</picture></a>
+<br><a href="https://silkui.dev/components/card-to-dialog-morph"><b>Card to dialog morph</b></a> · <a href="https://silkui.dev/demo/card-to-dialog-morph">live demo</a><br>
+<sub>An editorial card that expands into a full dialog, and drags back into place.</sub>
 </td>
 </tr>
 </table>
@@ -188,6 +198,7 @@ Every component reads `--silk-*` CSS variables with built in fallbacks. Dark mod
 | [Billing switch](https://silkui.dev/components/billing-switch) | Monthly and yearly pricing with rolling digits and exact savings. | [Try it](https://silkui.dev/demo/billing-switch) | `npx shadcn@latest add https://silkui.dev/r/billing-switch.json` |
 | [Notification stack](https://silkui.dev/components/notification-stack) | Stacked notifications that fan out, dismiss with a swipe and undo. | [Try it](https://silkui.dev/demo/notification-stack) | `npx shadcn@latest add https://silkui.dev/r/notification-stack.json` |
 | [Logo rotator](https://silkui.dev/components/logo-rotator) | One tilted logo tile inside a headline, springing to the next every few seconds. | [Try it](https://silkui.dev/demo/logo-rotator) | `npx shadcn@latest add https://silkui.dev/r/logo-rotator.json` |
+| [Card to dialog morph](https://silkui.dev/components/card-to-dialog-morph) | An editorial card that expands into a full dialog, and drags back into place. | [Try it](https://silkui.dev/demo/card-to-dialog-morph) | `npx shadcn@latest add https://silkui.dev/r/card-to-dialog-morph.json` |
 
 ## Repository layout
 
